@@ -1,0 +1,138 @@
+/* RESET */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100%;
+    background: linear-gradient(180deg, #020617, #0f172a);
+    padding-top: 20px;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+/* COLLAPSE */
+.sidebar.collapsed {
+    width: 70px;
+}
+
+/* LOGO */
+.sidebar .logo {
+    text-align: center;
+    color: #38bdf8;
+    margin-bottom: 30px;
+    font-size: 22px;
+}
+
+/* MENU */
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 10px 0;
+}
+
+/* LINK */
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    color: #cbd5f5;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+/* TEXT HIDE SAAT COLLAPSE */
+.sidebar.collapsed .text {
+    display: none;
+}
+
+/* HOVER */
+.sidebar ul li a:hover {
+    background: rgba(56,189,248,0.2);
+    color: #38bdf8;
+}
+
+/* ACTIVE */
+.sidebar ul li a.active {
+    background: #38bdf8;
+    color: #020617;
+    font-weight: bold;
+}
+
+/* CONTENT */
+.main-content {
+    margin-left: 240px;
+    padding: 40px;
+    transition: 0.3s;
+}
+
+/* CONTENT SHIFT SAAT COLLAPSE */
+.sidebar.collapsed ~ .main-content {
+    margin-left: 70px;
+}
+
+/* TOGGLE BUTTON */
+.toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 260px;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 9999;
+    font-weight: bold;
+}
+
+/* saat collapse */
+.sidebar.collapsed ~ .main-content .toggle-btn {
+    left: 90px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .toggle-btn {
+        left: 20px;
+    }
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin-top: 100px;
+}
+
+/* RESPONSIVE (HP) */
+@media (max-width: 768px) {
+
+    .sidebar {
+        left: -240px;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .toggle-btn {
+        left: 20px;
+    }
+}
